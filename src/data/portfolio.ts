@@ -15,7 +15,7 @@ export const personalInfo = {
     'An Automation Engineer working across Python, Django, ETL pipelines, and production deployment. I build practical business systems that replace repetitive manual processes with reliable, data-driven applications.',
   aboutBio: [
     "I am an Automation Engineer with hands-on experience designing, testing, and deploying production business systems using Python and Django.",
-    'At Ravasco Transmission & Packing Pvt. Ltd., I work as the primary technical lead for an ETL-driven costing platform that replaced a legacy Excel-based workflow containing over 1,300 rows. I also built and maintain a separate internal platform for automating technical data sheets, and have since merged the two into one unified platform. I am now developing a CRM for Ravasco.',
+    'At Ravasco Transmission & Packing Pvt. Ltd., I work as the primary technical lead for an ETL-driven costing platform that replaced a legacy Excel-based workflow containing over 1,300 rows. I also built and maintain a separate internal platform for automating technical data sheets, and have since merged the two into one unified platform. I am now developing a CRM for Ravasco to replace Excel-based lead and quotation tracking.',
     'My experience includes backend development, ETL pipelines, data validation, REST APIs, authentication systems, CI/CD-based deployment, and production debugging.',
     'Alongside my professional work, I have developed data engineering projects using Microsoft Azure, AWS, and Google BigQuery.',
     'I enjoy solving practical business problems through clean engineering, reliable automation, and efficient data systems.',
@@ -86,11 +86,11 @@ export const experiences = [
     achievements: [
       {
         heading: 'Primary Technical Lead',
-        body: 'Primary technical lead for the CDS (Costing & Datasheet) platform. Also built and maintain the TDS Automation App, a separate internal platform for technical data sheets. Completed the merge of CDS and TDS into a single unified platform.',
+        body: 'Primary technical lead for the Costing Tool platform. Also built and maintain the TDS Automation App, a separate internal platform for technical data sheets. Completed the merge of the Costing Tool and TDS into a single unified platform.',
       },
       {
         heading: 'CRM Development',
-        body: 'Currently developing a CRM platform for Ravasco using Django and PostgreSQL, building on the unified CDS + TDS foundation.',
+        body: 'Currently developing a role-based CRM for Ravasco on the unified Costing Tool + TDS platform (same login, merged PostgreSQL database), replacing Excel-based lead and quotation tracking with leads, quotations, follow-ups, and customer- and plant-wise dashboards, plus AI-assisted document summarization and follow-up reply drafts.',
       },
       {
         heading: 'Deployment & CI/CD',
@@ -139,7 +139,7 @@ export const experiences = [
 export const featuredProjects = [
   {
     id: 'cds-platform',
-    title: 'CDS – ETL-Driven Costing & Quotation Platform',
+    title: 'Costing Tool – ETL-Driven Costing & Quotation Platform',
     organization: 'Ravasco Transmission & Packing Pvt. Ltd.',
     status: 'Live',
     technologies: ['Python', 'Django', 'SQLite', 'SQL', 'JavaScript', 'Render'],
@@ -160,7 +160,7 @@ export const featuredProjects = [
       outcomes: [
         '100% oracle match across 2,000+ quotations for the M-24 grade.',
         'Eliminated silent data quality defects that had been inflating costs.',
-        'Designed an email-based ingestion agent as a single entry point for incoming models, feeding the CDS data format.',
+        'Designed an email-based ingestion agent as a single entry point for incoming models, feeding the Costing Tool data format.',
       ],
     },
     githubUrl: '',
@@ -195,14 +195,14 @@ export const featuredProjects = [
   },
   {
     id: 'cds-tds-integration',
-    title: 'CDS + TDS Platform Integration',
+    title: 'Costing Tool + TDS Platform Integration',
     organization: 'Ravasco Transmission & Packing Pvt. Ltd.',
     status: 'Completed',
     technologies: ['Python', 'Django', 'SQLite', 'PostgreSQL', 'Authentication Systems', 'Database Integration'],
     overview:
-      'Merged two independently developed internal platforms, CDS (costing) and TDS (technical data sheets), into a single unified system.',
+      'Merged two independently developed internal platforms, the Costing Tool and TDS (technical data sheets), into a single unified system.',
     caseStudy: {
-      businessProblem: 'Two independently developed internal platforms (CDS and TDS) needed to be brought together into a single unified system to streamline operations.',
+      businessProblem: 'Two independently developed internal platforms (the Costing Tool and TDS) needed to be brought together into a single unified system to streamline operations.',
       legacyLimitations: 'The platforms used different authentication models, different databases (SQLite and PostgreSQL), and had incompatible data layers.',
       architecture: 'A unified application architecture that reconciles both platforms\' data models and authentication systems.',
       etlPipeline: 'Mapped and reconciled data layer differences between the SQLite and PostgreSQL-based systems.',
@@ -213,7 +213,7 @@ export const featuredProjects = [
         'Reconciled data layer differences.',
       ],
       outcomes: [
-        'CDS and TDS merged into a single unified platform.',
+        'Costing Tool and TDS merged into a single unified platform.',
         'Authentication and data layers reconciled across both systems.',
       ],
     },
@@ -224,17 +224,38 @@ export const featuredProjects = [
     title: 'CRM Platform',
     organization: 'Ravasco Transmission & Packing Pvt. Ltd.',
     status: 'In Development',
-    technologies: ['Python', 'Django', 'PostgreSQL'],
+    technologies: ['Python', 'Django', 'PostgreSQL', 'Role-Based Access Control'],
     overview:
-      'A CRM platform currently under development for Ravasco, following the completed CDS + TDS merge.',
+      'A role-based CRM being built on the unified Costing Tool + TDS platform to replace Excel-based lead and quotation tracking, bringing leads, customers, quotations, and follow-ups into one system.',
     caseStudy: {
-      businessProblem: '',
-      legacyLimitations: '',
-      architecture: 'A Django application backed by PostgreSQL.',
-      etlPipeline: '',
-      validation: '',
-      challenges: [] as string[],
-      outcomes: [] as string[],
+      businessProblem: 'Leads and quotations were tracked in Excel. There was no proper tracking of where each lead stood, follow-ups were being missed, and sales and management had no single view of customer activity.',
+      legacyLimitations: 'Excel offered no follow-up reminders, no history of interactions per customer, and no access control. The quotation tracker was also disconnected from the Costing Tool and TDS systems, so the same information was kept in several places.',
+      architecture: 'Built inside the unified Costing Tool + TDS application: the same login, the same merged PostgreSQL database, and the same role-based access. Customers, plants, leads, enquiries, quotations, and follow-ups are designed as linked records, so a quotation can be traced back to the costing and technical data sheet behind it.',
+      modules: [
+        'Leads and enquiries',
+        'Customers and customer plants',
+        'Quotations',
+        'Follow-ups with next action and due date',
+        'Reports',
+        'Customer-wise and plant-wise dashboards',
+      ],
+      etlTitle: 'Workflow',
+      validationTitle: 'Access & Audit Trail',
+      etlPipeline: 'Lead → Enquiry → Quotation (costed through the Costing Tool, with TDS datasheets) → Follow-up → Won / Lost. Existing lead and quotation records from Excel were migrated into the database so past history is not lost.',
+      validation: 'Role-based access lets sales, management, and other teams see and edit only what their role allows. Status changes and follow-ups are recorded with who made them and when, giving an audit trail that the Excel sheets never had.',
+      challenges: [
+        'Designing the CRM data model on top of a database that was just merged from two separate systems.',
+        'Modelling customers with multiple plants so dashboards can be cut customer-wise and plant-wise.',
+        'Defining role-based permissions that work for both sales and management.',
+        'Migrating existing Excel lead and quotation data into the database, and moving teams off familiar Excel workflows.',
+      ],
+      outcomes: [
+        'Replace Excel-based lead and quotation tracking with one system of record (existing data migrated).',
+        'No missed follow-ups: every open lead and quotation carries a next action and a due date.',
+        'Customer-wise and plant-wise dashboards that give sales and management a clear view of the data.',
+        'Automate routine business workflows end to end, saving time and reducing manual errors.',
+        'Use AI on the consolidated data: document summarization, drafting replies to follow-ups, and reminder drafts.',
+      ],
     },
     githubUrl: '',
   },

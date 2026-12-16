@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { X, ArrowUpRight, Github, CheckCircle2, AlertTriangle, Wrench, Target, ChevronRight } from 'lucide-react';
+import { X, ArrowUpRight, Github, CheckCircle2, AlertTriangle, Wrench, Target, ChevronRight, Layers } from 'lucide-react';
 import { featuredProjects, independentProjects } from '@/data/portfolio';
 import { Section, SectionHeading, SectionLabel } from '@/components/ui/Section';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
@@ -207,8 +207,24 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
           <CaseStudyBlock icon={<Target size={16} />} title="Business Problem" body={cs.businessProblem} />
           <CaseStudyBlock icon={<AlertTriangle size={16} />} title="Legacy System Limitations" body={cs.legacyLimitations} />
           <CaseStudyBlock icon={<Wrench size={16} />} title="Architecture Overview" body={cs.architecture} />
-          <CaseStudyBlock icon={<Wrench size={16} />} title="ETL Pipeline" body={cs.etlPipeline} />
-          <CaseStudyBlock icon={<CheckCircle2 size={16} />} title="Validation Methodology" body={cs.validation} />
+          {cs.modules && cs.modules.length > 0 && (
+          <div>
+            <h4 className="flex items-center gap-2 text-sm font-bold text-ink mb-2">
+              <Layers size={16} className="text-accent" />
+              Key Modules
+            </h4>
+            <ul className="space-y-2">
+              {cs.modules.map((mod, j) => (
+                <li key={j} className="flex items-start gap-2.5 text-sm text-ink-2">
+                  <ChevronRight size={16} className="mt-0.5 flex-none text-accent" />
+                  {mod}
+                </li>
+              ))}
+            </ul>
+          </div>
+          )}
+          <CaseStudyBlock icon={<Wrench size={16} />} title={cs.etlTitle ?? 'ETL Pipeline'} body={cs.etlPipeline} />
+          <CaseStudyBlock icon={<CheckCircle2 size={16} />} title={cs.validationTitle ?? 'Validation Methodology'} body={cs.validation} />
 
           {cs.challenges.length > 0 && (
           <div>
@@ -231,7 +247,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
           <div>
             <h4 className="flex items-center gap-2 text-sm font-bold text-ink mb-2">
               <CheckCircle2 size={16} className="text-accent" />
-              Outcomes
+              {inProgressStatuses.includes(project.status) ? 'Goals' : 'Outcomes'}
             </h4>
             <ul className="space-y-2">
               {cs.outcomes.map((outcome, j) => (
