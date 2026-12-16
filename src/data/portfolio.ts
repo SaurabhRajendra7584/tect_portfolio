@@ -15,7 +15,7 @@ export const personalInfo = {
     'An Automation Engineer working across Python, Django, ETL pipelines, and production deployment. I build practical business systems that replace repetitive manual processes with reliable, data-driven applications.',
   aboutBio: [
     "I am an Automation Engineer with hands-on experience designing, testing, and deploying production business systems using Python and Django.",
-    'At Ravasco Transmission & Packing Pvt. Ltd., I work as the primary technical lead for an ETL-driven costing platform that replaced a legacy Excel-based workflow containing over 1,300 rows. I also built and maintain a separate internal platform for automating technical data sheets.',
+    'At Ravasco Transmission & Packing Pvt. Ltd., I work as the primary technical lead for an ETL-driven costing platform that replaced a legacy Excel-based workflow containing over 1,300 rows. I also built and maintain a separate internal platform for automating technical data sheets, and have since merged the two into one unified platform. I am now developing a CRM for Ravasco.',
     'My experience includes backend development, ETL pipelines, data validation, REST APIs, authentication systems, CI/CD-based deployment, and production debugging.',
     'Alongside my professional work, I have developed data engineering projects using Microsoft Azure, AWS, and Google BigQuery.',
     'I enjoy solving practical business problems through clean engineering, reliable automation, and efficient data systems.',
@@ -86,7 +86,11 @@ export const experiences = [
     achievements: [
       {
         heading: 'Primary Technical Lead',
-        body: 'Primary technical lead for the CDS (Costing & Datasheet) platform. Also built and maintain the TDS Automation App, a separate internal platform for technical data sheets.',
+        body: 'Primary technical lead for the CDS (Costing & Datasheet) platform. Also built and maintain the TDS Automation App, a separate internal platform for technical data sheets. Completed the merge of CDS and TDS into a single unified platform.',
+      },
+      {
+        heading: 'CRM Development',
+        body: 'Currently developing a CRM platform for Ravasco using Django and PostgreSQL, building on the unified CDS + TDS foundation.',
       },
       {
         heading: 'Deployment & CI/CD',
@@ -193,25 +197,44 @@ export const featuredProjects = [
     id: 'cds-tds-integration',
     title: 'CDS + TDS Platform Integration',
     organization: 'Ravasco Transmission & Packing Pvt. Ltd.',
-    status: 'Ongoing',
+    status: 'Completed',
     technologies: ['Python', 'Django', 'SQLite', 'PostgreSQL', 'Authentication Systems', 'Database Integration'],
     overview:
-      'An ongoing integration initiative connecting two independently developed internal platforms into a unified system.',
+      'Merged two independently developed internal platforms, CDS (costing) and TDS (technical data sheets), into a single unified system.',
     caseStudy: {
-      businessProblem: 'Two independently developed internal platforms (CDS and TDS) needed to be connected into a unified system to streamline operations.',
+      businessProblem: 'Two independently developed internal platforms (CDS and TDS) needed to be brought together into a single unified system to streamline operations.',
       legacyLimitations: 'The platforms used different authentication models, different databases (SQLite and PostgreSQL), and had incompatible data layers.',
-      architecture: 'Planning a unified application architecture that reconciles both platforms\' data models and authentication systems.',
-      etlPipeline: 'Mapping and reconciling data layer differences between SQLite and PostgreSQL-based systems.',
-      validation: 'Reconciling authentication model differences to enable unified access.',
+      architecture: 'A unified application architecture that reconciles both platforms\' data models and authentication systems.',
+      etlPipeline: 'Mapped and reconciled data layer differences between the SQLite and PostgreSQL-based systems.',
+      validation: 'Reconciled authentication model differences to enable unified access.',
       challenges: [
-        'Mapping authentication model differences.',
-        'Integrating SQLite and PostgreSQL-based systems.',
-        'Reconciling data layer differences.',
+        'Mapped authentication model differences.',
+        'Integrated SQLite and PostgreSQL-based systems.',
+        'Reconciled data layer differences.',
       ],
       outcomes: [
-        'Planning a unified application architecture.',
-        'Ongoing integration work to connect both platforms.',
+        'CDS and TDS merged into a single unified platform.',
+        'Authentication and data layers reconciled across both systems.',
       ],
+    },
+    githubUrl: '',
+  },
+  {
+    id: 'crm-platform',
+    title: 'CRM Platform',
+    organization: 'Ravasco Transmission & Packing Pvt. Ltd.',
+    status: 'In Development',
+    technologies: ['Python', 'Django', 'PostgreSQL'],
+    overview:
+      'A CRM platform currently under development for Ravasco, following the completed CDS + TDS merge.',
+    caseStudy: {
+      businessProblem: '',
+      legacyLimitations: '',
+      architecture: 'A Django application backed by PostgreSQL.',
+      etlPipeline: '',
+      validation: '',
+      challenges: [] as string[],
+      outcomes: [] as string[],
     },
     githubUrl: '',
   },

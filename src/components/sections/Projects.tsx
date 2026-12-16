@@ -4,6 +4,14 @@ import { featuredProjects, independentProjects } from '@/data/portfolio';
 import { Section, SectionHeading, SectionLabel } from '@/components/ui/Section';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 
+const inProgressStatuses = ['Ongoing', 'In Development'];
+
+function statusBadgeClass(status: string) {
+  return inProgressStatuses.includes(status)
+    ? 'bg-amber-50 text-amber-700 border border-amber-200'
+    : 'bg-accent-50 text-accent border border-accent-100';
+}
+
 function updateProjectPointer(event: React.MouseEvent<HTMLElement>) {
   const bounds = event.currentTarget.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width;
@@ -44,11 +52,7 @@ export function Projects() {
             <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-start">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                    project.status === 'Ongoing'
-                      ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                      : 'bg-accent-50 text-accent border border-accent-100'
-                  }`}>
+                  <span className={`rounded-full px-3 py-1 text-xs font-semibold ${statusBadgeClass(project.status)}`}>
                     {project.status}
                   </span>
                 </div>
@@ -180,11 +184,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
           <X size={20} />
         </button>
 
-        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${
-          project.status === 'Ongoing'
-            ? 'bg-amber-50 text-amber-700 border border-amber-200'
-            : 'bg-accent-50 text-accent border border-accent-100'
-        }`}>
+        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${statusBadgeClass(project.status)}`}>
           {project.status}
         </span>
 
@@ -210,6 +210,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
           <CaseStudyBlock icon={<Wrench size={16} />} title="ETL Pipeline" body={cs.etlPipeline} />
           <CaseStudyBlock icon={<CheckCircle2 size={16} />} title="Validation Methodology" body={cs.validation} />
 
+          {cs.challenges.length > 0 && (
           <div>
             <h4 className="flex items-center gap-2 text-sm font-bold text-ink mb-2">
               <AlertTriangle size={16} className="text-accent" />
@@ -224,7 +225,9 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
               ))}
             </ul>
           </div>
+          )}
 
+          {cs.outcomes.length > 0 && (
           <div>
             <h4 className="flex items-center gap-2 text-sm font-bold text-ink mb-2">
               <CheckCircle2 size={16} className="text-accent" />
@@ -239,6 +242,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
               ))}
             </ul>
           </div>
+          )}
         </div>
       </div>
     </div>
@@ -246,6 +250,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
 }
 
 function CaseStudyBlock({ icon, title, body }: { icon: React.ReactNode; title: string; body: string }) {
+  if (!body) return null;
   return (
     <div>
       <h4 className="flex items-center gap-2 text-sm font-bold text-ink mb-2">
