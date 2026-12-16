@@ -70,7 +70,17 @@ export const skillCategories = [
   {
     label: 'F',
     title: 'Reporting & Other Tools',
-    skills: ['PDF Generation', 'WeasyPrint', 'Jinja2', 'Power BI', 'Microsoft Excel', 'JIRA', 'Confluence', 'JavaScript'],
+    skills: ['PDF Generation', 'WeasyPrint', 'Jinja2', 'Power BI', 'Microsoft Excel', 'Confluence', 'JavaScript'],
+  },
+  {
+    label: 'G',
+    title: 'System Design & Planning',
+    skills: ['System Design', 'Solution Blueprinting', 'Requirements Analysis', 'Data Modeling', 'Database Schema Design', 'Role-Based Access Design', 'Technical Planning', 'Architecture Documentation'],
+  },
+  {
+    label: 'H',
+    title: 'Team & Task Management',
+    skills: ['JIRA', 'Sprint Planning', 'Task Allocation', 'Team Management', 'Agile / Scrum', 'Backlog Management', 'Progress Tracking'],
   },
 ];
 
@@ -91,6 +101,10 @@ export const experiences = [
       {
         heading: 'CRM Development',
         body: 'Currently developing a role-based CRM for Ravasco on the unified Costing Tool + TDS platform (same login, merged PostgreSQL database), replacing Excel-based lead and quotation tracking with leads, quotations, follow-ups, and customer- and plant-wise dashboards, plus AI-assisted document summarization and follow-up reply drafts.',
+      },
+      {
+        heading: 'System Design & Team Management',
+        body: 'Created the system design and blueprint for the CRM and planned its delivery. Manage tasks in JIRA, divide sprints across the team, and track progress.',
       },
       {
         heading: 'Deployment & CI/CD',
